@@ -1,0 +1,7 @@
+/.venv
+/venv
+/.env
+/perfil_bot/
+/__pycache__/
+*.pyc
+*.png
