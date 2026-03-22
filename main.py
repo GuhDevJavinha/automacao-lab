@@ -261,9 +261,6 @@ async def run(playwright: Playwright, user_data_dir: str):
     print("\n============================================================")
     print(" TODOS OS LABS FORAM PROCESSADOS! AUTOMAÇÃO CONCLUÍDA! ")
     print("============================================================")
-    print("Conforme solicitado, não fecharemos as abas nem o navegador. O script")
-    print("ficará bloqueado (travado propositalmente) para manter a janela rodando.")
-    print("Se quiser interromper e sair, basta apertar 'Ctrl + C' aqui no terminal.\n")
 
 
 async def main():
@@ -283,8 +280,8 @@ async def main():
     # Usamos o playwright async para manter todas as funçoes
     async with async_playwright() as p:
         await run(p, user_dir)
-        # Event() block permanente para deixar Playwright em modo interativo eterno (não fechando nada)
-        await asyncio.Event().wait()
+        
+        await asyncio.sleep(60)
 
 
 if __name__ == "__main__":
